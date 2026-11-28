@@ -1,1 +1,21 @@
+name: Build Kext
 
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-13
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build NootedBlue
+        run: |
+          SCHEME=$(xcodebuild -list -project NootedGreen.xcodeproj | grep -i "NootedBlue" | head -n 1 | xargs)
+          if [ -z "$SCHEME" ]; then SCHEME="NootedGreen"; fi
+          xcodebuild -project NootedGreen.xcodeproj -scheme "$SCHEME" -configuration Release CONFIGURATION_BUILD_DIR="$PWD/build_out" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NootedBlue-Kext
+          path: build_out/*.kext
