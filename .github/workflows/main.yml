@@ -5,7 +5,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
@@ -13,7 +13,7 @@ jobs:
         run: |
           SCHEME=$(xcodebuild -list -project NootedGreen.xcodeproj | grep -i "NootedBlue" | head -n 1 | xargs)
           if [ -z "$SCHEME" ]; then SCHEME="NootedGreen"; fi
-          xcodebuild -project NootedGreen.xcodeproj -scheme "$SCHEME" -configuration Release CONFIGURATION_BUILD_DIR="$PWD/build_out" CODE_SIGN_IDENTITY="" CODE_SIGN_REQUIRED=NO
+          xcodebuild -project NootedGreen.xcodeproj -scheme "$SCHEME" -configuration Release CONFIGURATION_BUILD_DIR="$PWD/build_out" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO
 
       - uses: actions/upload-artifact@v4
         with:
